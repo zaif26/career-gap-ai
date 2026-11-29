@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerGap AI | Skill Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">C</span>
+      <div>CareerGap <span>AI</span></div>
+    </div>
+
+    <p class="side-label">WORKSPACE</p>
+
+    <a class="nav active" href="#analyzer">▦ Skill Analyzer</a>
+    <a class="nav" href="#results">◷ Analysis Results</a>
+
+    <div class="sidebar-bottom">
+      <span class="online-dot"></span> AI Engine Ready
+      <small>Powered by Grok API</small>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <span>Workspace / Skill Analyzer</span>
+      <span class="private">● Private Analysis</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CAREER INTELLIGENCE</p>
+        <h1>Find your <span>skill gap.</span><br>
+          Build your next move.</h1>
+        <p class="hero-description">
+          Discover how your existing skills compare with your
+          dream job requirements. Get a personalized learning plan.
+        </p>
+      </div>
+
+      <div class="hero-symbol">✳</div>
+    </section>
+
+    <section class="layout" id="analyzer">
+
+      <div class="panel form-panel">
+
+        <div class="panel-title">
+          <div>
+            <span class="step">01</span>
+            <h2>Target role information</h2>
+          </div>
+        </div>
+
+        <form id="analyzer-form">
+
+          <label for="job-title">Target Job Title *</label>
+          <input
+            id="job-title"
+            type="text"
+            placeholder="e.g. Junior Data Analyst"
+            maxlength="120"
+            required
+          >
+
+          <label for="experience">Experience Level</label>
+          <select id="experience">
+            <option>Student / Fresh graduate</option>
+            <option>Entry level (0–2 years)</option>
+            <option>Mid level (2–5 years)</option>
+            <option>Senior (5+ years)</option>
+            <option>Career changer</option>
+          </select>
+
+          <div class="label-row">
+            <label for="job-description">Job Description *</label>
+            <span id="jd-count">0 / 12000</span>
+          </div>
+
+          <textarea
+            id="job-description"
+            maxlength="12000"
+            rows="7"
+            placeholder="Paste the complete job description here..."
+            required
+          ></textarea>
+
+          <div class="label-row">
+            <label for="skills">Your Current Skills *</label>
+            <span id="skills-count">0 / 4000</span>
+          </div>
+
+          <textarea
+            id="skills"
+            maxlength="4000"
+            rows="5"
+            placeholder="Python, SQL, Excel, Power BI, communication..."
+            required
+          ></textarea>
+
+          <p class="hint">
+            Include programming languages, tools, projects and
+            transferable skills.
+          </p>
+
+          <div class="form-footer">
+            <span>✦ AI-powered skill analysis</span>
+            <button id="analyze-btn" type="submit">
+              Analyze My Skills ↗
+            </button>
+          </div>
+
+        </form>
+
+        <div id="loading" class="loading" hidden>
+          <div class="spinner"></div>
+          <div>
+            <strong>Analyzing your career profile...</strong>
+            <p>Comparing skills and preparing your roadmap.</p>
+          </div>
+        </div>
+
+        <div id="error" class="error" hidden></div>
+
+      </div>
+
+      <aside class="right-column">
+
+        <div class="panel guide">
+          <div class="guide-symbol">✦</div>
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h3>Clarity in three steps.</h3>
+
+          <div class="guide-step">
+            <b>1</b>
+            <div>
+              <strong>Share your target</strong>
+              <p>Paste a job description.</p>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <b>2</b>
+            <div>
+              <strong>Map your skills</strong>
+              <p>Enter your current abilities.</p>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <b>3</b>
+            <div>
+              <strong>Get your action plan</strong>
+              <p>Discover your priorities.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <strong>Progress over perfection.</strong>
+          <p>
+            You don't need every listed skill to apply.
+            Focus on the most important gaps first.
+          </p>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <!-- ANALYSIS RESULTS -->
+
+    <section id="results" hidden>
+
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">YOUR ANALYSIS</p>
+          <h2>Your career snapshot</h2>
+          <p id="result-role"></p>
+        </div>
+
+        <button class="secondary-btn" id="new-analysis" type="button">
+          + New Analysis
+        </button>
+      </div>
+
+      <div class="overview">
+
+        <div class="panel score-card">
+          <p class="card-label">SKILLS ALIGNMENT</p>
+
+          <div class="score-content">
+            <div class="score-circle" id="score-circle">
+              <div>
+                <strong id="score">0%</strong>
+                <small>MATCH</small>
+              </div>
+            </div>
+
+            <div>
+              <h3 id="score-label">Your starting point</h3>
+              <p id="summary"></p>
+            </div>
+          </div>
+
+          <small>AI-estimated skills alignment</small>
+        </div>
+
+        <div class="panel stat-card">
+          <span>✓</span>
+          <p>MATCHING SKILLS</p>
+          <strong id="matching-count">0</strong>
+          <small>Existing strengths</small>
+        </div>
+
+        <div class="panel stat-card">
+          <span>↗</span>
+          <p>SKILL GAPS</p>
+          <strong id="missing-count">0</strong>
+          <small>Areas to improve</small>
+        </div>
+
+      </div>
+
+      <div class="results-grid">
+
+        <div class="panel result-card">
+          <h3>✓ Matching Skills</h3>
+          <div id="matching-list"></div>
+        </div>
+
+        <div class="panel result-card">
+          <h3>↗ Missing Skills</h3>
+          <div id="missing-list"></div>
+        </div>
+
+      </div>
+
+      <div class="panel result-card">
+        <h3>✧ Transferable Skills</h3>
+        <div id="transferable-list"></div>
+      </div>
+
+      <div class="panel result-card">
+        <h3>⌁ Learning Roadmap</h3>
+        <div id="roadmap-list" class="roadmap"></div>
+      </div>
+
+      <div class="panel result-card">
+        <h3>? Interview Preparation</h3>
+        <div id="questions-list" class="questions"></div>
+      </div>
+
+      <div class="panel next-card result-card">
+        <h3>Your next three actions</h3>
+        <ol id="next-steps"></ol>
+      </div>
+
+      <p class="disclaimer">
+        This is an AI-generated learning assessment, not a hiring
+        decision or guarantee. Verify requirements with employers.
+      </p>
+
+    </section>
+
+    <footer>
+      <span>CAREERGAP AI</span>
+      <span>Make your next move with clarity.</span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
